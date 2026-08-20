@@ -1,0 +1,26 @@
+{
+  "name": "repo-agent-conductor",
+  "version": "0.1.0",
+  "description": "Orchestrate AI coding agents across planning, implementation, validation, review, and bounded autonomous milestone execution.",
+  "type": "module",
+  "bin": {
+    "repoagent": "./repoagent.mjs"
+  },
+  "scripts": {
+    "check": "node --check repoagent.mjs"
+  },
+  "keywords": [
+    "ai-agents",
+    "coding-agents",
+    "agent-orchestration",
+    "agentic-coding",
+    "codex",
+    "opencode",
+    "developer-tools",
+    "automation"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

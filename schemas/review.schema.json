@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ready", "passed", "repair_required", "human_required", "blocked"]
+    },
+    "current_milestone": { "type": "string" },
+    "next_milestone": { "type": "string" },
+    "summary": { "type": "string" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "architecture_regression": { "type": "boolean" },
+    "human_gate_kind": { "type": "string", "enum": ["none", "soft", "hard"] },
+    "human_gate_reason": { "type": "string" },
+    "human_recommendation": { "type": "string" },
+    "human_gate_question": { "type": "string" },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+          "description": { "type": "string" },
+          "evidence": { "type": "string" }
+        },
+        "required": ["severity", "description", "evidence"]
+      }
+    },
+    "repair_prompt": { "type": "string" },
+    "next_prompt": { "type": "string" },
+    "recommended_implementer": { "type": "string" }
+  },
+  "required": [
+    "status",
+    "current_milestone",
+    "next_milestone",
+    "summary",
+    "confidence",
+    "architecture_regression",
+    "human_gate_kind",
+    "human_gate_reason",
+    "human_recommendation",
+    "human_gate_question",
+    "issues",
+    "repair_prompt",
+    "next_prompt",
+    "recommended_implementer"
+  ]
+}

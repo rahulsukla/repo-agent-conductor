@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "roles": {
+    "planner": {
+      "provider": "codex",
+      "model": "gpt-5.6-sol",
+      "promptForModel": true,
+      "rememberSelection": true,
+      "reasoningEffort": "high",
+      "candidates": [
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-5.6-luna"
+      ]
+    },
+    "implementer": {
+      "provider": "opencode",
+      "model": "opencode/deepseek-v4-flash-free",
+      "promptForModel": true,
+      "rememberSelection": true,
+      "freeFirst": true,
+      "agent": "repoagent-implementer",
+      "profiles": {
+        "free": "opencode/deepseek-v4-flash-free",
+        "fast": "opencode-go/deepseek-v4-flash",
+        "strong": "opencode-go/kimi-k2.7-code",
+        "pro": "opencode-go/deepseek-v4-pro"
+      }
+    },
+    "reviewer": {
+      "provider": "codex",
+      "inheritFromPlanner": true,
+      "model": "gpt-5.6-sol",
+      "reasoningEffort": "high"
+    }
+  },
+  "paths": {
+    "milestoneReports": ".local/milestone-reports",
+    "contextFiles": [
+      "AGENTS.md",
+      "README.md",
+      ".ai/ARCHITECTURE.md",
+      ".ai/PROJECT_STATE.md",
+      ".ai/ROADMAP.md",
+      "ARCHITECTURE.md",
+      "ROADMAP.md",
+      "CONTRIBUTING.md"
+    ]
+  },
+  "validation": {
+    "commands": []
+  },
+  "repairs": {
+    "maxAttempts": 2
+  },
+  "autonomous": {
+    "enabled": false,
+    "maxMilestonesPerRun": 3,
+    "autoApproveSoftRecommendations": false,
+    "stopOnHardHumanGate": true
+  },
+  "git": {
+    "requireCleanStart": true,
+    "allowMilestoneArtifactsDirty": true,
+    "allowDirtyBetweenAutonomousMilestones": false,
+    "autoCommit": false,
+    "autoPush": false
+  }
+}
