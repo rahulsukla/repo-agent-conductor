@@ -111,7 +111,7 @@ function parseArgs(argv) {
 
 function help() {
   console.log(`
-RepoAgentConductor v0.1.0 — planner → implementer → validation → reviewer loop
+repo-agent-conductor v0.1.0 — planner → implementer → validation → reviewer loop
 
 Commands:
   doctor     Check prerequisites/auth visibility/config
@@ -198,7 +198,7 @@ async function assertClean(cfg, args) {
   const dirty = await gitStatusFiltered(cfg);
   if (dirty) {
     console.error(dirty);
-    die("Working tree contains non-RepoAgentConductor changes. Commit/stash first or use --allow-dirty deliberately.");
+    die("Working tree contains changes not created by repo-agent-conductor. Commit/stash first or use --allow-dirty deliberately.");
   }
 }
 
@@ -425,7 +425,7 @@ async function resolveHumanGate(cfg, review, { autonomous = false } = {}) {
 function writeNextPrompt(cfg, review, decisionPath = null) {
   if (!review.next_prompt?.trim()) return false;
   const reportDir = cfg.paths?.milestoneReports || ".local/milestone-reports";
-  const prefix = `# RepoAgentConductor job sheet\n\n- Generated: ${new Date().toISOString()}\n- Milestone reports: \`${reportDir}\`\n${decisionPath ? `- Human decision: \`${rel(decisionPath)}\`\n` : ""}\n## Implementation contract\n\n- Implement only this bounded job.\n- Preserve existing architecture and tests unless the job explicitly requires changes.\n- Run relevant validation.\n- Write/update a milestone implementation report under \`${reportDir}\` and update \`${reportDir}/latest.md\` when that convention exists.\n- Do not commit or push unless the project configuration explicitly enables it.\n\n---\n\n`;
+  const prefix = `# repo-agent-conductor job sheet\n\n- Generated: ${new Date().toISOString()}\n- Milestone reports: \`${reportDir}\`\n${decisionPath ? `- Human decision: \`${rel(decisionPath)}\`\n` : ""}\n## Implementation contract\n\n- Implement only this bounded job.\n- Preserve existing architecture and tests unless the job explicitly requires changes.\n- Run relevant validation.\n- Write/update a milestone implementation report under \`${reportDir}\` and update \`${reportDir}/latest.md\` when that convention exists.\n- Do not commit or push unless the project configuration explicitly enables it.\n\n---\n\n`;
   writeFileSync(NEXT_PROMPT_PATH, `${prefix}${review.next_prompt.trim()}\n`);
   ok(`Job sheet: ${rel(NEXT_PROMPT_PATH)}`);
   return true;
@@ -505,7 +505,7 @@ async function executeOne(cfg, args, cachedPlannerModel = null, { autonomous = f
   let repair = 0;
   while (review.status === "repair_required" && repair < maxRepairs) {
     repair += 1;
-    writeFileSync(REPAIR_PROMPT_PATH, `# RepoAgentConductor repair job\n\n${review.repair_prompt || "Repair the bounded defects identified by the architect."}\n`);
+    writeFileSync(REPAIR_PROMPT_PATH, `# repo-agent-conductor repair job\n\n${review.repair_prompt || "Repair the bounded defects identified by the architect."}\n`);
     await runImplementer(cfg, implementerModel, REPAIR_PROMPT_PATH, `repair-${repair}`);
     await validate(cfg);
     review = await runArchitect("REVIEW", reviewerModel, cfg, REVIEW_PATH, `Repair attempt ${repair} has completed.`);
@@ -581,7 +581,7 @@ async function maybeAutoCommit(cfg, review) {
   const milestone = slugify(review.current_milestone || review.next_milestone || "milestone");
   r = await run("git", ["commit", "-m", `chore(repoagent): complete ${milestone}`], { quiet: false });
   if (r.code !== 0) die("Auto-commit failed. Repository changes were left staged for inspection.");
-  ok("Local auto-commit created. RepoAgentConductor never pushes unless a future provider explicitly implements that policy.");
+  ok("Local auto-commit created. repo-agent-conductor never pushes unless a future provider explicitly implements that policy.");
   return true;
 }
 

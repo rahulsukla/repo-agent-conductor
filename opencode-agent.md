@@ -1,5 +1,5 @@
 ---
-description: RepoAgentConductor bounded implementation agent
+description: repo-agent-conductor bounded implementation agent
 mode: primary
 permission:
   read: allow

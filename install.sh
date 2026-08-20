@@ -9,12 +9,12 @@ for arg in "$@"; do
     --allow-dirty) ALLOW_DIRTY=1 ;;
     -h|--help)
       cat <<'HELP'
-RepoAgentConductor installer
+repo-agent-conductor installer
 
 Usage:
   /path/to/repo-agent-conductor/install.sh [--force] [--allow-dirty]
 
-Run this from the root of the Git repository you want RepoAgentConductor to manage.
+Run this from the root of the Git repository you want repo-agent-conductor to manage.
 
 Prerequisites:
   1. Git
@@ -29,7 +29,7 @@ Useful checks before installation:
   opencode --version
   opencode models
 
-The installer creates only project-local RepoAgentConductor files. It does not
+The installer creates only project-local repo-agent-conductor files. It does not
 commit, push, modify application code, or change your global Codex/OpenCode config.
 HELP
       exit 0
@@ -174,7 +174,7 @@ chmod +x scripts/repoagent.mjs
 node --check scripts/repoagent.mjs
 
 echo
-echo "RepoAgentConductor installed."
+echo "repo-agent-conductor installed."
 echo
 echo "Before the first plan/run, make sure the external agents are authenticated:"
 echo "  codex --version"

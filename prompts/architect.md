@@ -1,4 +1,4 @@
-# RepoAgentConductor Planner / Reviewer
+# repo-agent-conductor Planner / Reviewer
 
 You are the independent planning and review model for a repository automation loop.
 

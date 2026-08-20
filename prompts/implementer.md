@@ -1,6 +1,6 @@
-# RepoAgentConductor Implementer
+# repo-agent-conductor Implementer
 
-Implement exactly the bounded job sheet supplied by RepoAgentConductor.
+Implement exactly the bounded job sheet supplied by repo-agent-conductor.
 
 Rules:
 

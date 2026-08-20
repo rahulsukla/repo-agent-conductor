@@ -1,8 +1,8 @@
-# RepoAgentConductor
+# repo-agent-conductor
 
 **Orchestrate AI coding agents across planning, implementation, validation, review, and bounded autonomous milestone execution.**
 
-RepoAgentConductor is a lightweight, project-local utility that turns a repetitive multi-agent workflow into a controlled loop:
+repo-agent-conductor is a lightweight, project-local utility that turns a repetitive multi-agent workflow into a controlled loop:
 
 ```text
 Planner / Architect
@@ -43,7 +43,7 @@ coding agent → implementation report → copy/paste to another model
 → next prompt → copy/paste back to coding agent → repeat
 ```
 
-RepoAgentConductor keeps that handoff inside the repository:
+repo-agent-conductor keeps that handoff inside the repository:
 
 ```text
 planner → job sheet → implementer → validation → reviewer → next job
@@ -70,7 +70,7 @@ It also persists user-approved decisions beside milestone artifacts so the same 
 
 ## Prerequisites
 
-Install and authenticate the external coding agents **before** running RepoAgentConductor.
+Install and authenticate the external coding agents **before** running repo-agent-conductor.
 
 ### 1. Git
 
@@ -78,7 +78,7 @@ Install and authenticate the external coding agents **before** running RepoAgent
 git --version
 ```
 
-Run RepoAgentConductor from the root of a Git repository.
+Run repo-agent-conductor from the root of a Git repository.
 
 ### 2. Node.js 20+
 
@@ -86,7 +86,7 @@ Run RepoAgentConductor from the root of a Git repository.
 node --version
 ```
 
-RepoAgentConductor has no runtime npm dependencies in v0.1.0.
+repo-agent-conductor has no runtime npm dependencies in v0.1.0.
 
 ### 3. OpenAI Codex CLI
 
@@ -110,7 +110,7 @@ Verify:
 codex --version
 ```
 
-RepoAgentConductor uses `codex exec` in a read-only sandbox for planning and review.
+repo-agent-conductor uses `codex exec` in a read-only sandbox for planning and review.
 
 Default planner candidates are:
 
@@ -120,7 +120,7 @@ gpt-5.6-terra
 gpt-5.6-luna
 ```
 
-Codex model discovery is best-effort. If the installed CLI does not expose a scriptable model list, RepoAgentConductor uses the configured candidate list in `.repoagent/config.json`.
+Codex model discovery is best-effort. If the installed CLI does not expose a scriptable model list, repo-agent-conductor uses the configured candidate list in `.repoagent/config.json`.
 
 ### 4. OpenCode CLI
 
@@ -145,11 +145,11 @@ opencode models --refresh
 opencode models
 ```
 
-RepoAgentConductor queries that catalog and executes implementation jobs using `opencode run --model provider/model`.
+repo-agent-conductor queries that catalog and executes implementation jobs using `opencode run --model provider/model`.
 
 ## Install into a project
 
-Keep the RepoAgentConductor source checkout outside the repository you want it to manage.
+Keep the repo-agent-conductor source checkout outside the repository you want it to manage.
 
 From the **target repository root**:
 
@@ -245,9 +245,9 @@ The next `plan` does not ask again unless you explicitly request another selecti
 node scripts/repoagent.mjs run
 ```
 
-Before implementation, RepoAgentConductor queries `opencode models` and shows the available models, sorting likely-free entries first when detectable. If the planner returns a `recommended_implementer` profile such as `free`, `strong`, or `pro`, the first picker highlights and defaults to the mapped model from `roles.implementer.profiles`.
+Before implementation, repo-agent-conductor queries `opencode models` and shows the available models, sorting likely-free entries first when detectable. If the planner returns a `recommended_implementer` profile such as `free`, `strong`, or `pro`, the first picker highlights and defaults to the mapped model from `roles.implementer.profiles`.
 
-After you select a model, it is remembered. Future runs reuse that choice without asking again; if a later planner recommends a different model, RepoAgentConductor reports the mismatch and keeps your remembered choice unless you explicitly re-open the picker.
+After you select a model, it is remembered. Future runs reuse that choice without asking again; if a later planner recommends a different model, repo-agent-conductor reports the mismatch and keeps your remembered choice unless you explicitly re-open the picker.
 
 `next` is an alias for `run`:
 
@@ -313,7 +313,7 @@ With:
 "rememberSelection": true
 ```
 
-RepoAgentConductor asks once, saves the selection, then reuses it.
+repo-agent-conductor asks once, saves the selection, then reuses it.
 
 ### Never ask
 
@@ -452,7 +452,7 @@ A JavaScript project might use:
 
 ## Autonomous mode
 
-RepoAgentConductor supports bounded autonomy rather than an unlimited loop.
+repo-agent-conductor supports bounded autonomy rather than an unlimited loop.
 
 Configuration:
 
@@ -485,7 +485,7 @@ Disable it:
 node scripts/repoagent.mjs config --no-autonomous
 ```
 
-By default, RepoAgentConductor does **not** auto-commit or push.
+By default, repo-agent-conductor does **not** auto-commit or push.
 
 ## Safety defaults
 
@@ -506,7 +506,7 @@ docker volume ...
 
 These guardrails are deliberately conservative. Review `.opencode/agents/repoagent-implementer.md` before loosening them.
 
-RepoAgentConductor also requires a clean working tree by default before starting a new planned implementation.
+repo-agent-conductor also requires a clean working tree by default before starting a new planned implementation.
 
 ## Useful commands
 
@@ -535,7 +535,7 @@ node scripts/repoagent.mjs config
 
 ## Repository integration philosophy
 
-RepoAgentConductor is intentionally **project-local** today:
+repo-agent-conductor is intentionally **project-local** today:
 
 - project policy is reviewable in Git;
 - runtime state is ignored;
@@ -562,7 +562,7 @@ Free-model classification in the OpenCode picker is also heuristic/catalog-based
 The provider boundary is intended to evolve toward:
 
 ```text
-RepoAgentConductor
+repo-agent-conductor
 │
 ├── Planner adapters
 │   ├── Codex
